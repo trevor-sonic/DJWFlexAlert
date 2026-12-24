@@ -9,7 +9,7 @@ import DJWBuilderNS
 import DJWUIBuilder
 import DJWCommon
 
-public extension Builder {
+public extension DJWBuilder {
     
     /// Returns FlaexAlerVC
     class FlexAlert{

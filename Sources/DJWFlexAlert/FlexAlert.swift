@@ -10,11 +10,11 @@ import DJWBuilderNS
 import DJWUIBuilder
 import DJWCommon
 
-public class Alert {
+public class DJWAlert {
     // MARK: - FlexAlert Confirmation OK - Cancel
-    public static func confirmNormal(vc:UIViewController, title:String, message:String, defaultText:String = "OK", cancelText:String = "Cancel", choice:@escaping Choice.ConfirmResult){
+    public static func confirmNormal(vc:UIViewController, title:String, message:String, defaultText:String = "OK", cancelText:String = "Cancel", choice:@escaping DJWChoice.ConfirmResult){
 
-        let alert = Builder.FlexAlert(title: title)
+        let alert = DJWBuilder.FlexAlert(title: title)
             .addButton(title: cancelText, type: FlexAlertVC.ButtonType.normal, onTap: { choice(.cancel) })
             .addButton(title: defaultText, type: FlexAlertVC.ButtonType.strong, onTap: { choice(.ok) })
             .message(message)
@@ -27,9 +27,9 @@ public class Alert {
     }
     
     // MARK: - FlexAlert Confirmation DELETE - Cancel
-    public static func confirmDanger(vc:UIViewController, title:String, message:String, dangerText:String = "DELETE", cancelText:String = "Cancel", choice:@escaping Choice.ConfirmResult){
+    public static func confirmDanger(vc:UIViewController, title:String, message:String, dangerText:String = "DELETE", cancelText:String = "Cancel", choice:@escaping DJWChoice.ConfirmResult){
 
-        let alert = Builder.FlexAlert(title: title)
+        let alert = DJWBuilder.FlexAlert(title: title)
             .addButton(title: cancelText, type: FlexAlertVC.ButtonType.normal, onTap: { choice(.cancel) })
             .addButton(title: dangerText, type: FlexAlertVC.ButtonType.danger, onTap: { choice(.ok) })
             .message(message)
@@ -47,9 +47,9 @@ public class Alert {
                                      option1text:String = "Option 1",
                                      option2text:String = "Option 2",
                                      cancelText:String = "Cancel",
-                                     choice:@escaping Choice.OptionResult){
+                                     choice:@escaping DJWChoice.OptionResult){
 
-        let alert = Builder.FlexAlert(title: title)
+        let alert = DJWBuilder.FlexAlert(title: title)
             
             .addButton(title: cancelText, type: FlexAlertVC.ButtonType.normal, onTap: { choice(.cancel) })
             .addButton(title: option1text, type: FlexAlertVC.ButtonType.strong, onTap: { choice(.opt1) })
@@ -69,7 +69,7 @@ public class Alert {
     public static func displayAlert(vc:UIViewController,
                                     title:String, message:String, _ done:@escaping ClosureBasic){
         
-        let alert = Builder.FlexAlert(title: title)
+        let alert = DJWBuilder.FlexAlert(title: title)
             .addButton(title: "OK", type: FlexAlertVC.ButtonType.normal, onTap: {})
             .message(message)
             .onClose { done() }

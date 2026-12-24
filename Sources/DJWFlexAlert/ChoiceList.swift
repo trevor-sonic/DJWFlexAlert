@@ -8,23 +8,23 @@
 
 import Foundation
 
-open class Choice{
+open class DJWChoice{
     
-    public typealias MenuResult = ((Choice.Menu)->())
+    public typealias MenuResult = ((DJWChoice.Menu)->())
     public enum Menu{
         case selection(Int)
         case cancel
     }
     
     /// Popup for OK | Cancel OR Delete | Cancel kind confirmation
-    public typealias ConfirmResult = ((Choice.Confirm)->())
+    public typealias ConfirmResult = ((DJWChoice.Confirm)->())
     public enum Confirm{
         case ok
         case cancel
     }
     
     /// Popup for Option1 | Option 2 | Cancel
-    public typealias OptionResult = ((Choice.Option)->())
+    public typealias OptionResult = ((DJWChoice.Option)->())
     public enum Option{
         case opt1
         case opt2
@@ -32,7 +32,7 @@ open class Choice{
     }
     
     /// RM Result ok | cancel
-    public typealias BasicResult = ((Choice.Result)->())
+    public typealias BasicResult = ((DJWChoice.Result)->())
     public enum Result {
         case success
         case error
@@ -40,7 +40,7 @@ open class Choice{
     }
     
 //    /// Add Channel
-//    typealias AddChannelResult = ((Choice.ChannelType)->())
+//    typealias AddChannelResult = ((DJWChoice.ChannelType)->())
 //    enum ChannelType {
 //        case audio
 //        case midi
